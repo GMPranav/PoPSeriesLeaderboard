@@ -4,6 +4,7 @@ import json
 import numpy
 
 runsArray = []
+playerNameMapping = {}
 
 def getruns(gameID):
     
@@ -30,8 +31,12 @@ def getruns(gameID):
                     except KeyError:
                         subcat = ""
                     try:
-                        rid = runs['players'][0]['id']
-                        runner = requests.get(runs['players'][0]['uri']).json()['data']['names']['international']
+                        runnerId = runs['players'][0]['id']
+                        if runnerId in playerNameMapping:
+                            runner = playerNameMapping[runnerId]
+                        else:
+                            runner = requests.get(runs['players'][0]['uri']).json()['data']['names']['international']
+                            playerNameMapping[runnerId] = runner
                     except KeyError:
                         runner = runs['players'][0]['name']
                     time = runs['times']['primary_t']
